@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leftover Lab - Turn Leftovers into Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/components.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: 'var(--primary-50)',
+                            100: 'var(--primary-100)',
+                            200: 'var(--primary-200)',
+                            300: 'var(--primary-300)',
+                            400: 'var(--primary-400)',
+                            500: 'var(--primary-500)',
+                            600: 'var(--primary-600)',
+                            700: 'var(--primary-700)',
+                            800: 'var(--primary-800)',
+                            900: 'var(--primary-900)',
+                        },
+                        secondary: {
+                            50: 'var(--secondary-50)',
+                            100: 'var(--secondary-100)',
+                            200: 'var(--secondary-200)',
+                            300: 'var(--secondary-300)',
+                            400: 'var(--secondary-400)',
+                            500: 'var(--secondary-500)',
+                            600: 'var(--secondary-600)',
+                            700: 'var(--secondary-700)',
+                            800: 'var(--secondary-800)',
+                            900: 'var(--secondary-900)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-neutral-50">
+    <div class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden min-h-[80vh] flex items-center">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?auto=format&q=80&w=2000" 
+                     alt="Fresh vegetables and ingredients" 
+                     class="w-full h-full object-cover animate-scale-in">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-900/90 to-primary-800/90"></div>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight animate-slide-down">
+                        Turn Your Leftovers<br>into Culinary Love
+                    </h1>
+                    <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed animate-fade-in delay-200">
+                        Join our community in reducing food waste while creating delicious meals. 
+                        Share excess food and discover creative recipes for your leftovers.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-400">
+                        <a href="recipes.html" 
+                           class="group inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full text-white bg-primary-500 hover:bg-primary-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all transform hover:scale-105 hover-bounce">
+                            <i class="fas fa-utensils mr-2 group-hover:rotate-12 transition-transform"></i>
+                            Find Recipes
+                        </a>
+                        <a href="donate.html" 
+                           class="group inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-full text-white bg-secondary-500 hover:bg-secondary-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-500 transition-all transform hover:scale-105 hover-float">
+                            <i class="fas fa-hand-holding-heart mr-2 group-hover:scale-110 transition-transform"></i>
+                            Donate Food
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-neutral-50 to-transparent"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-primary-50/50 animate-fade-in"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 animate-slide-down">How It Works</h2>
+                    <p class="text-xl text-gray-600 animate-fade-in delay-200">Three simple steps to make a difference</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 transform hover:-translate-y-1 transition-all duration-300 animate-slide-up hover-float">
+                        <div class="w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-6 mx-auto transform -rotate-6 animate-bounce">
+                            <i class="fas fa-search text-primary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Find Recipes</h3>
+                        <p class="text-gray-600 text-center leading-relaxed">
+                            Enter your leftover ingredients and discover creative recipes to reduce food waste while enjoying delicious meals.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 transform hover:-translate-y-1 transition-all duration-300 animate-slide-up delay-200 hover-float">
+                        <div class="w-16 h-16 bg-secondary-100 rounded-2xl flex items-center justify-center mb-6 mx-auto transform rotate-6 animate-pulse">
+                            <i class="fas fa-utensils text-secondary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Cook & Enjoy</h3>
+                        <p class="text-gray-600 text-center leading-relaxed">
+                            Follow our easy-to-make recipes and transform your leftovers into exciting new dishes your family will love.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 transform hover:-translate-y-1 transition-all duration-300 animate-slide-up delay-400 hover-float">
+                        <div class="w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center mb-6 mx-auto transform -rotate-6 animate-wave">
+                            <i class="fas fa-hand-holding-heart text-primary-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Share & Donate</h3>
+                        <p class="text-gray-600 text-center leading-relaxed">
+                            Connect with your community by sharing excess food and helping those in need while reducing waste.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-24 bg-white relative overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&q=80&w=2000" 
+                     alt="Background pattern" 
+                     class="w-full h-full object-cover opacity-5 animate-scale-in">
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4 animate-slide-down">Our Impact</h2>
+                    <p class="text-xl text-gray-600 animate-fade-in delay-200">Together we're making a difference</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 text-center transform hover:-translate-y-1 transition-all duration-300 animate-scale-in hover-float">
+                        <div class="w-20 h-20 rounded-full bg-primary-100 flex items-center justify-center mx-auto mb-6 animate-bounce">
+                            <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&q=80&w=400" 
+                                 alt="Recipes icon"
+                                 class="w-12 h-12 object-cover rounded-full">
+                        </div>
+                        <div class="text-4xl font-bold text-primary-600 mb-2 animate-count" data-target="100">0</div>
+                        <p class="text-gray-600">Recipes Available</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 text-center transform hover:-translate-y-1 transition-all duration-300 animate-scale-in delay-200 hover-float">
+                        <div class="w-20 h-20 rounded-full bg-secondary-100 flex items-center justify-center mx-auto mb-6 animate-float">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&q=80&w=400" 
+                                 alt="Users icon"
+                                 class="w-12 h-12 object-cover rounded-full">
+                        </div>
+                        <div class="text-4xl font-bold text-secondary-600 mb-2 animate-count" data-target="1000">0</div>
+                        <p class="text-gray-600">Active Users</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-xl p-8 text-center transform hover:-translate-y-1 transition-all duration-300 animate-scale-in delay-400 hover-float">
+                        <div class="w-20 h-20 rounded-full bg-primary-100 flex items-center justify-center mx-auto mb-6 animate-pulse">
+                            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&q=80&w=400" 
+                                 alt="Donations icon"
+                                 class="w-12 h-12 object-cover rounded-full">
+                        </div>
+                        <div class="text-4xl font-bold text-primary-600 mb-2 animate-count" data-target="500">0</div>
+                        <p class="text-gray-600">Meals Donated</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 bg-primary-900 relative overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?auto=format&q=80&w=2000" 
+                     alt="Food background" 
+                     class="w-full h-full object-cover opacity-10 animate-scale-in">
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 animate-slide-down">Join the Movement</h2>
+                    <p class="text-xl text-white/90 mb-12 leading-relaxed animate-fade-in delay-200">
+                        Together, we can make a difference in reducing food waste and helping those in need. 
+                        Start your journey today by finding recipes or sharing food with your community.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-400">
+                        <a href="recipes.html" 
+                           class="group inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-full text-primary-900 bg-white hover:bg-primary-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white transition-all transform hover:scale-105 hover-bounce">
+                            <i class="fas fa-utensils mr-2 group-hover:rotate-12 transition-transform"></i>
+                            Get Started
+                        </a>
+                        <a href="about.html" 
+                           class="group inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-full text-white border-2 border-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white transition-all transform hover:scale-105 hover-wave">
+                            <i class="fas fa-info-circle mr-2 group-hover:rotate-12 transition-transform"></i>
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Animate count up
+        function animateCount(element) {
+            const target = parseInt(element.dataset.target);
+            const duration = 2000; // 2 seconds
+            const start = 0;
+            const increment = target / (duration / 16); // 60fps
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Start animation when element is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCount(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.animate-count').forEach(counter => {
+            observer.observe(counter);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,54 @@
+{
+  "vegetables": [
+    "Potato", "Tomato", "Onion", "Carrot", "Cabbage", "Cauliflower", "Broccoli",
+    "Spinach", "Capsicum", "Eggplant", "Cucumber", "Pumpkin", "Beans", "Peas",
+    "Corn", "Mushroom", "Zucchini", "Lettuce", "Celery", "Radish", "Beetroot",
+    "Sweet Potato", "Brinjal", "Okra", "Bottle Gourd", "Bitter Gourd", "Ridge Gourd",
+    "Green Beans", "Spring Onion", "Garlic", "Ginger", "Green Chilli", "Red Chilli"
+  ],
+  "fruits": [
+    "Apple", "Banana", "Orange", "Mango", "Grapes", "Pineapple", "Watermelon",
+    "Strawberry", "Blueberry", "Kiwi", "Papaya", "Guava", "Pomegranate",
+    "Pear", "Peach", "Plum", "Cherry", "Lemon", "Lime", "Coconut", "Fig",
+    "Apricot", "Dragon Fruit", "Jackfruit", "Lychee", "Passion Fruit", "Rambutan"
+  ],
+  "grains": [
+    "Rice", "Wheat", "Oats", "Quinoa", "Barley", "Millet", "Cornmeal",
+    "Buckwheat", "Rye", "Sorghum", "Amaranth", "Bulgur", "Couscous",
+    "Basmati Rice", "Brown Rice", "Wild Rice", "Semolina", "Whole Wheat Flour",
+    "All Purpose Flour", "Bread Flour", "Cake Flour"
+  ],
+  "proteins": [
+    "Chicken", "Beef", "Pork", "Fish", "Shrimp", "Eggs", "Tofu",
+    "Lentils", "Chickpeas", "Kidney Beans", "Black Beans", "Paneer",
+    "Yogurt", "Milk", "Cheese", "Cottage Cheese", "Soy Chunks", "Soy Milk",
+    "Almond Milk", "Coconut Milk", "Cashew", "Almond", "Walnut", "Peanut"
+  ],
+  "spices": [
+    "Salt", "Pepper", "Turmeric", "Cumin", "Coriander", "Ginger",
+    "Garlic", "Chili Powder", "Garam Masala", "Cinnamon", "Cardamom",
+    "Cloves", "Nutmeg", "Fenugreek", "Mustard Seeds", "Fennel Seeds",
+    "Bay Leaves", "Curry Leaves", "Asafoetida", "Star Anise", "Carom Seeds",
+    "Black Cardamom", "White Pepper", "Paprika", "Oregano", "Thyme", "Rosemary"
+  ],
+  "herbs": [
+    "Basil", "Cilantro", "Mint", "Parsley", "Thyme", "Rosemary",
+    "Oregano", "Dill", "Sage", "Bay Leaves", "Curry Leaves", "Lemongrass",
+    "Chives", "Tarragon", "Marjoram", "Kaffir Lime Leaves", "Holy Basil"
+  ],
+  "oils": [
+    "Olive Oil", "Vegetable Oil", "Coconut Oil", "Sesame Oil",
+    "Mustard Oil", "Ghee", "Butter", "Sunflower Oil", "Canola Oil",
+    "Peanut Oil", "Grapeseed Oil", "Avocado Oil", "Walnut Oil"
+  ],
+  "others": [
+    "Sugar", "Honey", "Vinegar", "Soy Sauce", "Tomato Sauce",
+    "Mayonnaise", "Mustard", "Ketchup", "Bread", "Pasta",
+    "Noodles", "Flour", "Baking Powder", "Baking Soda", "Yeast",
+    "Cocoa Powder", "Chocolate", "Vanilla Extract", "Food Color",
+    "Cornstarch", "Gelatin", "Agar Agar", "Coconut Cream", "Whipping Cream",
+    "Condensed Milk", "Evaporated Milk", "Raisins", "Dates", "Prunes",
+    "Cashew Nuts", "Almonds", "Walnuts", "Pistachios", "Sunflower Seeds",
+    "Pumpkin Seeds", "Sesame Seeds", "Chia Seeds", "Flax Seeds"
+  ]
+} 

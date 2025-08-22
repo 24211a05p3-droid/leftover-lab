@@ -1,0 +1,30 @@
+{
+    "hero": {
+        "home": "https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?auto=format&q=80&w=2000",
+        "recipes": "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&q=80&w=2000",
+        "donate": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&q=80&w=2000",
+        "about": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&q=80&w=2000"
+    },
+    "features": {
+        "find_recipes": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&q=80&w=800",
+        "cook_enjoy": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&q=80&w=800",
+        "share_donate": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&q=80&w=800"
+    },
+    "stats": {
+        "recipes": "https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&q=80&w=400",
+        "users": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&q=80&w=400",
+        "donations": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&q=80&w=400"
+    },
+    "categories": {
+        "vegetarian": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&q=80&w=400",
+        "non_vegetarian": "https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&q=80&w=400",
+        "vegan": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&q=80&w=400",
+        "baked_goods": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&q=80&w=400",
+        "fruits_vegetables": "https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&q=80&w=400",
+        "dairy": "https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&q=80&w=400"
+    },
+    "backgrounds": {
+        "pattern": "https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&q=80&w=2000",
+        "texture": "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?auto=format&q=80&w=2000"
+    }
+} 

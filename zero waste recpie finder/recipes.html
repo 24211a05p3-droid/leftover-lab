@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Recipes - Leftover Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation will be injected here -->
+    
+    <!-- Hero Section -->
+    <section class="relative h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="text-white">
+                <h1 class="text-4xl font-bold mb-4 animate-fade-in">Find Recipes</h1>
+                <p class="text-xl animate-slide-up">Select your ingredients to discover delicious recipes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="max-w-6xl mx-auto bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">Select Your Ingredients</h2>
+            
+            <!-- Search Bar -->
+            <div class="mb-6">
+                <div class="relative">
+                    <input type="text" id="ingredientSearch" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                           placeholder="Search ingredients...">
+                    <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                </div>
+            </div>
+
+            <!-- Selected Ingredients -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-2">Selected Ingredients</h3>
+                <div class="flex flex-wrap gap-2 p-4 bg-gray-50 rounded-lg min-h-16" id="selectedIngredients">
+                    <p class="text-gray-500">No ingredients selected yet</p>
+                </div>
+            </div>
+
+            <!-- Ingredient Categories -->
+            <div class="mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="ingredientCategories">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <button id="searchButton" 
+                    class="w-full bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 flex items-center justify-center gap-2">
+                <i class="fas fa-search"></i>
+                Find Recipes
+            </button>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div id="loading" class="hidden text-center">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-green-600"></div>
+            <p class="mt-4 text-gray-600">Finding delicious recipes...</p>
+        </div>
+
+        <div id="noResults" class="hidden text-center">
+            <p class="text-gray-600">No recipes found. Try different ingredients!</p>
+        </div>
+
+        <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Recipe cards will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+        <div class="bg-white rounded-lg shadow-lg max-w-lg w-full p-6 relative">
+            <button id="closeModal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            <h2 id="modalTitle" class="text-2xl font-bold mb-2"></h2>
+            <img id="modalImage" src="" alt="Recipe Image" class="w-full h-56 object-cover rounded mb-4">
+            <div class="mb-2 text-gray-600" id="modalCategory"></div>
+            <div class="mb-2 text-gray-600" id="modalArea"></div>
+            <h3 class="font-semibold mt-4 mb-2">Ingredients</h3>
+            <ul id="modalIngredients" class="list-disc list-inside mb-4"></ul>
+            <h3 class="font-semibold mb-2">Instructions</h3>
+            <p id="modalInstructions" class="text-gray-700 whitespace-pre-line"></p>
+        </div>
+    </div>
+    <script>
+        // Load ingredients data
+        let ingredients = {};
+        let selectedIngredients = new Set();
+
+        fetch('data/ingredients.json')
+            .then(response => response.json())
+            .then(data => {
+                ingredients = data;
+                populateIngredientCategories();
+                setupSearch();
+            })
+            .catch(error => console.error('Error loading ingredients:', error));
+
+        // Populate ingredient categories
+        function populateIngredientCategories() {
+            const container = document.getElementById('ingredientCategories');
+            container.innerHTML = '';
+
+            Object.entries(ingredients).forEach(([category, items]) => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition duration-300';
+                
+                const categoryHeader = document.createElement('div');
+                categoryHeader.className = 'p-4 border-b border-gray-200';
+                
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.className = 'font-bold text-lg';
+                categoryTitle.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                categoryHeader.appendChild(categoryTitle);
+                
+                const itemsContainer = document.createElement('div');
+                itemsContainer.className = 'p-4 grid grid-cols-2 gap-2';
+                
+                items.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'flex items-center space-x-2';
+                    
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.id = `ingredient-${item.toLowerCase().replace(/\s+/g, '-')}`;
+                    checkbox.className = 'h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded';
+                    checkbox.onchange = () => toggleIngredient(item);
+                    
+                    const label = document.createElement('label');
+                    label.htmlFor = checkbox.id;
+                    label.className = 'text-sm text-gray-700';
+                    label.textContent = item;
+                    
+                    itemDiv.appendChild(checkbox);
+                    itemDiv.appendChild(label);
+                    itemsContainer.appendChild(itemDiv);
+                });
+
+                categoryDiv.appendChild(categoryHeader);
+                categoryDiv.appendChild(itemsContainer);
+                container.appendChild(categoryDiv);
+            });
+        }
+
+        // Setup search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('ingredientSearch');
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const allCheckboxes = document.querySelectorAll('#ingredientCategories input[type="checkbox"]');
+                
+                allCheckboxes.forEach(checkbox => {
+                    const label = checkbox.nextElementSibling;
+                    const ingredient = label.textContent.toLowerCase();
+                    const itemDiv = checkbox.parentElement;
+                    
+                    if (ingredient.includes(searchTerm)) {
+                        itemDiv.style.display = 'flex';
+                    } else {
+                        itemDiv.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Toggle ingredient selection
+        function toggleIngredient(ingredient) {
+            const checkbox = event.currentTarget;
+            if (checkbox.checked) {
+                selectedIngredients.add(ingredient);
+            } else {
+                selectedIngredients.delete(ingredient);
+            }
+            updateSelectedIngredients();
+        }
+
+        // Update selected ingredients display
+        function updateSelectedIngredients() {
+            const container = document.getElementById('selectedIngredients');
+            container.innerHTML = '';
+
+            if (selectedIngredients.size === 0) {
+                container.innerHTML = '<p class="text-gray-500">No ingredients selected yet</p>';
+                return;
+            }
+
+            selectedIngredients.forEach(ingredient => {
+                const tag = document.createElement('div');
+                tag.className = 'inline-flex items-center bg-green-100 text-green-800 px-3 py-1.5 rounded-full';
+                
+                const text = document.createElement('span');
+                text.className = 'mr-2';
+                text.textContent = ingredient;
+                
+                const removeButton = document.createElement('button');
+                removeButton.className = 'text-green-600 hover:text-green-800';
+                removeButton.innerHTML = '<i class="fas fa-times"></i>';
+                removeButton.onclick = () => {
+                    const checkbox = document.getElementById(`ingredient-${ingredient.toLowerCase().replace(/\s+/g, '-')}`);
+                    if (checkbox) {
+                        checkbox.checked = false;
+                        selectedIngredients.delete(ingredient);
+                        updateSelectedIngredients();
+                    }
+                };
+                
+                tag.appendChild(text);
+                tag.appendChild(removeButton);
+                container.appendChild(tag);
+            });
+        }
+
+        // Load recipes
+        let recipes = [];
+        fetch('data/recipes.json')
+            .then(response => response.json())
+            .then(data => {
+                recipes = data;
+            })
+            .catch(error => console.error('Error loading recipes:', error));
+
+        // Search button click handler
+        document.getElementById('searchButton').addEventListener('click', () => {
+            if (selectedIngredients.size === 0) {
+                alert('Please select at least one ingredient');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            const noResults = document.getElementById('noResults');
+            const results = document.getElementById('results');
+
+            loading.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            results.innerHTML = '';
+
+            // Simulate API delay
+            setTimeout(() => {
+                const matchingRecipes = findMatchingRecipes([...selectedIngredients]);
+                displayRecipes(matchingRecipes);
+                
+                loading.classList.add('hidden');
+                if (matchingRecipes.length === 0) {
+                    noResults.classList.remove('hidden');
+                }
+            }, 1000);
+        });
+
+        // Find recipes that match the selected ingredients
+        function findMatchingRecipes(selectedIngredients) {
+            return recipes.filter(recipe => {
+                const recipeIngredients = recipe.ingredients.map(i => 
+                    typeof i === 'string' ? i.toLowerCase() : i.name.toLowerCase()
+                );
+                return selectedIngredients.every(ingredient => 
+                    recipeIngredients.includes(ingredient.toLowerCase())
+                );
+            });
+        }
+
+        // Display matching recipes
+        function displayRecipes(matchingRecipes) {
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+
+            matchingRecipes.forEach(recipe => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300';
+                card.innerHTML = `
+                    <img src="${recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'}" 
+                         alt="${recipe.name}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">${recipe.name}</h3>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            ${recipe.category ? `<span class='badge-success'>${recipe.category}</span>` : ''}
+                            ${recipe.area ? `<span class='badge-accent'>${recipe.area}</span>` : ''}
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition duration-300 view-recipe-btn">
+                            View Recipe
+                        </button>
+                    </div>
+                `;
+                // Attach event for modal
+                card.querySelector('.view-recipe-btn').addEventListener('click', () => showRecipeModal(recipe));
+                results.appendChild(card);
+            });
+        }
+
+        // Modal logic
+        function showRecipeModal(recipe) {
+            document.getElementById('modalTitle').textContent = recipe.name;
+            document.getElementById('modalImage').src = recipe.image || '';
+            document.getElementById('modalCategory').textContent = recipe.category ? `Category: ${recipe.category}` : '';
+            document.getElementById('modalArea').textContent = recipe.area ? `Cuisine: ${recipe.area}` : '';
+            document.getElementById('modalInstructions').textContent = recipe.instructions || '';
+            // Ingredients
+            const ul = document.getElementById('modalIngredients');
+            ul.innerHTML = '';
+            if (Array.isArray(recipe.ingredients)) {
+                recipe.ingredients.forEach(ing => {
+                    const li = document.createElement('li');
+                    if (typeof ing === 'string') {
+                        li.textContent = ing;
+                    } else if (ing.ingredient) {
+                        li.textContent = `${ing.ingredient}${ing.measure ? ' - ' + ing.measure : ''}`;
+                    }
+                    ul.appendChild(li);
+                });
+            }
+            document.getElementById('recipeModal').classList.remove('hidden');
+        }
+        document.getElementById('closeModal').onclick = () => {
+            document.getElementById('recipeModal').classList.add('hidden');
+        };
+        // Close modal on outside click
+        document.getElementById('recipeModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('recipeModal')) {
+                document.getElementById('recipeModal').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Donations - Leftover Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation will be injected here -->
+    
+    <!-- Hero Section -->
+    <section class="relative h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1547592164-209a0c0e0d5a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="text-white">
+                <h1 class="text-4xl font-bold mb-4 animate-fade-in">Available Donations</h1>
+                <p class="text-xl animate-slide-up">Find and claim food donations in your area</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Food Type Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Food Type</label>
+                    <select id="foodTypeFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
+                        <option value="">All Types</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="non-vegetarian">Non-Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten-Free</option>
+                    </select>
+                </div>
+
+                <!-- City Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                    <select id="cityFilter" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500">
+                        <option value="">All Cities</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="hyderabad">Hyderabad</option>
+                    </select>
+                </div>
+
+                <!-- Search Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
+                    <div class="relative">
+                        <input type="text" id="searchFilter" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500"
+                               placeholder="Search donations...">
+                        <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donations Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="donationsGrid">
+            <!-- Donation cards will be populated by JavaScript -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-12">
+            <i class="fas fa-box-open text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">No donations found matching your criteria</p>
+        </div>
+    </section>
+
+    <script>
+        // Sample donation data (replace with actual data from your backend)
+        const donations = [
+            {
+                id: 1,
+                foodType: "vegetarian",
+                description: "Fresh vegetable curry and rice",
+                quantity: "4 servings",
+                city: "Mumbai",
+                pincode: "400001",
+                donorName: "John Doe",
+                contactNumber: "9876543210",
+                availability: "Today, 6:00 PM",
+                status: "available",
+                image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                foodType: "non-vegetarian",
+                description: "Chicken biryani and raita",
+                quantity: "6 servings",
+                city: "Delhi",
+                pincode: "110001",
+                donorName: "Jane Smith",
+                contactNumber: "9876543211",
+                availability: "Tomorrow, 12:00 PM",
+                status: "available",
+                image: "https://images.unsplash.com/photo-1585937421612-70a0083564be?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        // Filter and display donations
+        function filterAndDisplayDonations() {
+            const foodType = document.getElementById('foodTypeFilter').value;
+            const city = document.getElementById('cityFilter').value;
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+            
+            const filteredDonations = donations.filter(donation => {
+                const matchesFoodType = !foodType || donation.foodType === foodType;
+                const matchesCity = !city || donation.city.toLowerCase() === city.toLowerCase();
+                const matchesSearch = !search || 
+                    donation.description.toLowerCase().includes(search) ||
+                    donation.donorName.toLowerCase().includes(search);
+                
+                return matchesFoodType && matchesCity && matchesSearch;
+            });
+
+            displayDonations(filteredDonations);
+        }
+
+        // Display donations
+        function displayDonations(donations) {
+            const grid = document.getElementById('donationsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            grid.innerHTML = '';
+            
+            if (donations.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            donations.forEach(donation => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300';
+                
+                card.innerHTML = `
+                    <img src="${donation.image}" alt="${donation.description}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                                ${donation.foodType.charAt(0).toUpperCase() + donation.foodType.slice(1)}
+                            </span>
+                            <span class="text-sm text-gray-500">${donation.quantity}</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold mb-2">${donation.description}</h3>
+                        <p class="text-gray-600 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            ${donation.city}, ${donation.pincode}
+                        </p>
+                        
+                        <div class="flex justify-between text-sm text-gray-500 mb-4">
+                            <span>
+                                <i class="far fa-clock mr-1"></i>
+                                ${donation.availability}
+                            </span>
+                            <span>
+                                <i class="fas fa-user mr-1"></i>
+                                ${donation.donorName}
+                            </span>
+                        </div>
+                        
+                        <button onclick="claimDonation(${donation.id})" 
+                                class="w-full bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition duration-300">
+                            Claim Donation
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Claim donation function
+        function claimDonation(donationId) {
+            // Add your donation claiming logic here
+            alert('Donation claimed successfully!');
+        }
+
+        // Add event listeners for filters
+        document.getElementById('foodTypeFilter').addEventListener('change', filterAndDisplayDonations);
+        document.getElementById('cityFilter').addEventListener('change', filterAndDisplayDonations);
+        document.getElementById('searchFilter').addEventListener('input', filterAndDisplayDonations);
+
+        // Initial display
+        filterAndDisplayDonations();
+    </script>
+</body>
+</html> 
